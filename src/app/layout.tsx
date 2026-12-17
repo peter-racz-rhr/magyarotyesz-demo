@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/instrument-sans/wdth.css";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import { BackSwipe } from "@/components/back-swipe";
 import { HapticsRunner } from "@/components/haptics-runner";
 import { ServiceWorker } from "@/components/service-worker";
@@ -46,6 +47,7 @@ export default function RootLayout({
         <BackSwipe />
         <ServiceWorker />
         <SyncRunner />
+        <Analytics />
       </body>
     </html>
   );
