@@ -1,11 +1,11 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Check, UserRound } from "lucide-react";
-import Link from "next/link";
+import { UserRound } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AccountSignIn } from "@/components/account-sign-in";
 import { ActionButton } from "@/components/onboarding/action-button";
+import { TermsCheck } from "@/components/terms-check";
 import { useT } from "@/lib/i18n";
 import { hasAcceptedTerms, markTermsAccepted } from "@/lib/onboarding";
 import { loadAuthOptions, scheduleSync, setSignInAsked, useCanShare, useSignInAsked } from "@/lib/sync";
@@ -70,29 +70,7 @@ export function SignInSheet() {
             </h2>
             <p className="mt-2 text-[1rem] leading-snug text-haze">{signedIn ? t.account.agreeBody : t.account.shareBody}</p>
             {needTerms && (
-              <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-[20px] bg-fg/[0.055] p-4">
-                <input type="checkbox" className="peer sr-only" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
-                <span
-                  aria-hidden
-                  className={cn(
-                    "mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border-2 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand",
-                    agreed ? "border-brand bg-brand text-night" : "border-fg/35",
-                  )}
-                >
-                  {agreed && <Check className="size-4" strokeWidth={3} />}
-                </span>
-                <span className="text-[0.9375rem] leading-snug">
-                  {t.account.agreeCheck[0]}
-                  <Link href="/terms" className="font-semibold underline underline-offset-2">
-                    {t.account.agreeCheck[1]}
-                  </Link>
-                  {t.account.agreeCheck[2]}
-                  <Link href="/privacy" className="font-semibold underline underline-offset-2">
-                    {t.account.agreeCheck[3]}
-                  </Link>
-                  {t.account.agreeCheck[4]}
-                </span>
-              </label>
+              <TermsCheck className="mt-5" agreed={agreed} onChange={setAgreed} />
             )}
             {signedIn ? (
               <ActionButton className="mt-5" disabled={needTerms && !agreed} onClick={accept}>

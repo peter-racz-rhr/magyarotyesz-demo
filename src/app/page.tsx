@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Wordmark } from "@/components/wordmark";
@@ -22,6 +23,12 @@ export default function SplashPage() {
       </h1>
       {/* For search engines and screen readers: the splash itself is only the name. */}
       <p className="sr-only">Toilet door codes near you, shared by people who needed them too. A free map of the codes for toilets in cafés, restaurants, malls and stations.</p>
+      <nav className="sr-only" aria-label="LooKey">
+        <Link href="/nearby">Toilets near you</Link>
+        <Link href="/login">Sign in or register</Link>
+        <Link href="/map">Toilet map</Link>
+        <Link href="/urgent">Nearest toilet now</Link>
+      </nav>
     </main>
   );
 }
