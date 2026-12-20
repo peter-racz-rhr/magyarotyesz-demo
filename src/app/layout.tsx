@@ -23,8 +23,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: TITLE, template: "%s · LooKey" },
   description: DESCRIPTION,
-  openGraph: { type: "website", siteName: "LooKey", title: TITLE, description: DESCRIPTION, url: "/", images: [{ url: "/icons/icon-512.png", width: 512, height: 512, alt: "LooKey" }] },
-  twitter: { card: "summary", title: TITLE, description: DESCRIPTION, images: ["/icons/icon-512.png"] },
+  openGraph: { type: "website", siteName: "LooKey", title: TITLE, description: DESCRIPTION, url: "/", images: [{ url: "/og.png", width: 1200, height: 630, alt: "LooKey: toilet door codes near you" }] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og.png"] },
   applicationName: "LooKey",
   appleWebApp: {
     capable: true,
