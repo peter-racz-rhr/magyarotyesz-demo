@@ -8,9 +8,17 @@ import { ServiceWorker } from "@/components/service-worker";
 import { SyncRunner } from "@/components/sync-runner";
 import { THEME_BOOT, ThemeRunner } from "@/lib/theme";
 
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://lookey.hu").replace(/\/+$/, "");
+const TITLE = "LooKey: toilet door codes near you";
+const DESCRIPTION =
+  "A free map of toilet door codes in cafés, restaurants, malls and stations, shared by people who needed them too. Mosdókódok térképe: kávézók, éttermek és plázák mosdóinak ajtókódjai.";
+
 export const metadata: Metadata = {
-  title: "LooKey",
-  description: "Toilet door codes, shared by people who needed them too.",
+  metadataBase: new URL(SITE),
+  title: { default: TITLE, template: "%s · LooKey" },
+  description: DESCRIPTION,
+  openGraph: { type: "website", siteName: "LooKey", title: TITLE, description: DESCRIPTION, url: "/", images: [{ url: "/icons/icon-512.png", width: 512, height: 512, alt: "LooKey" }] },
+  twitter: { card: "summary", title: TITLE, description: DESCRIPTION, images: ["/icons/icon-512.png"] },
   applicationName: "LooKey",
   appleWebApp: {
     capable: true,

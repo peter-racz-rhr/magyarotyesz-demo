@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 // Not linked from the app and kept out of search engines.
 export const metadata: Metadata = {
-  title: "Admin · LooKey",
+  title: "Admin",
   robots: { index: false, follow: false },
 };
 

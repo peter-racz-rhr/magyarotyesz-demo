@@ -20,6 +20,8 @@ export default function SplashPage() {
       <h1 className="animate-in fade-in duration-700">
         <Wordmark />
       </h1>
+      {/* For search engines and screen readers: the splash itself is only the name. */}
+      <p className="sr-only">Toilet door codes near you, shared by people who needed them too. A free map of the codes for toilets in cafés, restaurants, malls and stations.</p>
     </main>
   );
 }
