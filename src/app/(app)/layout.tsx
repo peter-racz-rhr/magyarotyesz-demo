@@ -1,5 +1,4 @@
 import { AppGlass } from "./app-glass";
-import { TermsGuard } from "@/components/terms-guard";
 import { CodeCheckPrompt } from "@/components/code-check-prompt";
 import { RankUp } from "@/components/rank-up";
 import { SignInSheet } from "@/components/sign-in-sheet";
@@ -12,7 +11,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     // Liquid glass for the controls that float over the map.
     <AppGlass>
-      <TermsGuard />
       <div className="pb-28">{children}</div>
       <PullToRefresh />
       <CodeCheckPrompt />

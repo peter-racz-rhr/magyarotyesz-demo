@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { api, ApiFailure, Offline, REMOTE } from "./api";
 import { createLocalStore } from "./local-store";
 import { buzz } from "./haptics";
-import { acceptedTerms } from "./onboarding";
+import { acceptedTerms, hasAcceptedTerms } from "./onboarding";
 import { getSettings, updateSettings } from "./settings";
 import type { Alert, Toilet } from "./toilets";
 
@@ -443,9 +443,9 @@ export function setSignInAsked(open: boolean) {
   asking = open;
   askListeners.forEach((l) => l());
 }
-/** True when the action may go ahead; otherwise opens the sign-in sheet and returns false. */
+/** True when the action may go ahead; otherwise opens the sheet (sign in, and agree to the terms if not yet) and returns false. */
 export function requireAccount() {
-  if (canShare()) return true;
+  if (canShare() && hasAcceptedTerms()) return true;
   setSignInAsked(true);
   return false;
 }

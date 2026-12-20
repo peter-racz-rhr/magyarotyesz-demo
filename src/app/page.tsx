@@ -3,16 +3,15 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Wordmark } from "@/components/wordmark";
-import { hasAcceptedTerms, hasOnboarded } from "@/lib/onboarding";
 
-// Splash: just the name for a moment, then the intro or the map.
+// Splash: just the name for a moment, then the map. Looking needs nothing; the terms are asked for when someone first shares.
 export default function SplashPage() {
   const router = useRouter();
 
   useEffect(() => {
-    const target = hasOnboarded() && hasAcceptedTerms() ? "/map" : "/welcome";
+    const target = "/map";
     router.prefetch(target);
-    const timer = window.setTimeout(() => router.replace(target), 1400);
+    const timer = window.setTimeout(() => router.replace(target), 600);
     return () => window.clearTimeout(timer);
   }, [router]);
 
