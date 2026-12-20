@@ -11,7 +11,13 @@ import { THEME_BOOT, ThemeRunner } from "@/lib/theme";
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://lookey.hu").replace(/\/+$/, "");
 const TITLE = "LooKey: toilet door codes near you";
 const DESCRIPTION =
-  "A free map of toilet door codes in cafés, restaurants, malls and stations, shared by people who needed them too. Mosdókódok térképe: kávézók, éttermek és plázák mosdóinak ajtókódjai.";
+  "A free map of toilet door codes in cafés, restaurants, malls and stations, shared by people who needed them too. Find the nearest toilet and its code in seconds.";
+
+/* Tells search engines the site's name and logo, so results show "LooKey" with the right icon. */
+const STRUCTURED = JSON.stringify([
+  { "@context": "https://schema.org", "@type": "WebSite", name: "LooKey", url: SITE + "/" },
+  { "@context": "https://schema.org", "@type": "Organization", name: "LooKey", url: SITE + "/", logo: SITE + "/icons/icon-512.png", email: "contact@lookey.hu" },
+]);
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -47,6 +53,7 @@ export default function RootLayout({
     <html lang="en" className="h-full antialiased" data-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: STRUCTURED }} />
       </head>
       <body className="min-h-full">
         <ThemeRunner />
