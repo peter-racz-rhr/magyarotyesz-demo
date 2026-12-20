@@ -26,8 +26,8 @@ export default function SplashPage() {
       <nav className="sr-only" aria-label="LooKey">
         <Link href="/nearby">Toilets near you</Link>
         <Link href="/login">Sign in or register</Link>
-        <Link href="/map">Toilet map</Link>
-        <Link href="/urgent">Nearest toilet now</Link>
+        <Link href="/how-it-works">How it works</Link>
+        <Link href="/leaders">Top sharers</Link>
       </nav>
     </main>
   );

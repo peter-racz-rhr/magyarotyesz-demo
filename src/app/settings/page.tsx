@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Bell, Box, CloudDownload, Mountain, Layers, Megaphone, MessageSquare, Moon, PanelBottom, Type, Download, KeyRound, Eye, FileText, Globe, Landmark, LocateFixed, SunMoon, MapPinCheck, RotateCcw, ShieldCheck, Smartphone, Sparkles, UserRound, Trash2, Users, Vibrate } from "lucide-react";
+import { ArrowLeft, Bell, CircleHelp, Box, CloudDownload, Mountain, Layers, Megaphone, MessageSquare, Moon, PanelBottom, Type, Download, KeyRound, Eye, FileText, Globe, Landmark, LocateFixed, SunMoon, MapPinCheck, RotateCcw, ShieldCheck, Smartphone, Sparkles, UserRound, Trash2, Users, Vibrate } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -341,6 +341,7 @@ export default function SettingsPage() {
         </Group>
 
         <Group id="help-heading" title={t.settings.helpGroup}>
+          <LinkRow icon={<CircleHelp />} hue={210} title={t.welcome.how.title} href="/how-it-works" />
           <LinkRow icon={<MessageSquare />} hue={162} title={t.settings.feedbackLink} href="/feedback" />
           <LinkRow icon={<Megaphone />} hue={42} title={t.settings.whatsNew} href="/changelog" />
         </Group>
